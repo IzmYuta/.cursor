@@ -1,0 +1,17 @@
+# Whitelist mode: ignore everything under repo root by default.
+/*
+
+# Files/directories intended to be shared.
+!/.gitignore
+!/commands/
+!/commands/**/*.md
+!/hooks/
+!/hooks/**/*.sh
+!/hooks.json
+!/rules/
+!/rules/**/*.mdc
+!/skills/
+!/skills/**/SKILL.md
+
+# Intentionally local/private (kept ignored).
+/mcp.json

@@ -1,0 +1,28 @@
+---
+description: Cursor Agent の非自明タスク運用。Plan Mode と task list を主軸に、計画・再計画・完了判定を統一する。
+alwaysApply: true
+---
+
+# Workflow Orchestration Defaults
+
+## 適用対象
+
+- 3ステップ以上の作業
+- 設計判断を含む作業
+- 複数ファイル/複数領域にまたがる作業
+
+## 実行ルール
+
+1. 非自明タスクは着手前に Cursor の Plan Mode を使って実装計画を作る。
+2. 実装開始前に、計画の妥当性をユーザーへ確認する。
+3. 途中で想定が崩れたら、実装を続行せず停止して Plan Mode で再計画する。
+4. 進捗は Cursor の task list（Todo）を更新する。
+5. 完了宣言前に検証証跡（テスト/ログ/操作結果）を提示する。
+6. ユーザーから修正指摘を受けた場合は、再発防止を `.cursor/rules` に反映する。
+
+## 対応する Skill
+
+- 計画と進捗管理: `.cursor/skills/task-planning-and-tracking/SKILL.md`
+- サブエージェント運用: `.cursor/skills/subagent-orchestration/SKILL.md`
+- 完了前検証: `.cursor/skills/verification-and-elegance-gate/SKILL.md`
+- 指摘後の学習: `.cursor/skills/lessons-loop/SKILL.md`
